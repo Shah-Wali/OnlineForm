@@ -40,7 +40,7 @@ class UserAccess
             if (config('app.env') === 'local') {
                 return redirect('/login'); // stay local
             } else {
-                return redirect('https://services.nsia.gov.af'); // production
+                return redirect("http://127.0.0.1:8000"); // production
             }
         }
 

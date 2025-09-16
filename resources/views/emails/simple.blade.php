@@ -1,7 +1,7 @@
 @component('mail::layout',['footer'=>'NSIA'])
     {{-- Header --}}
     @slot('header')
-        @component('mail::header', ['url' => 'https://www.nid.nsia.gov.af'])
+        @component('mail::header', ['url' => 'http://127.0.0.1:8000'])
 
         @endcomponent
     @endslot
