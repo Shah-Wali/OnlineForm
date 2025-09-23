@@ -223,7 +223,7 @@ class MainController extends Controller
         $path = $r->input('path');
         $width = $r->input('width',100);
         $height = $r->input('height',130);
-        $image = \App\Applicationform::resizeImage($path,$width,$height);
+        $image = \App\ApplicationForm::resizeImage($path,$width,$height);
       
         return response($image)->header('Content-Type','image/jpeg');
     }

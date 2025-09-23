@@ -12070,17 +12070,19 @@ __webpack_require__.r(__webpack_exports__);
  * building robust, powerful web applications using Vue and Laravel.
  */
 
-window.io = __webpack_require__(/*! socket.io-client */ "./node_modules/socket.io-client/lib/index.js");
-window.Echo = new laravel_echo__WEBPACK_IMPORTED_MODULE_0__["default"]({
-  broadcaster: 'socket.io',
-  host: "http://127.0.0.1:8000",
-  authEndpoint: "/broadcasting/auth",
-  auth: {
-    headers: {
-      Authorization: 'Bearer ' + AUTH_API_TOKEN
+window.io = require("socket.io-client");
+
+window.Echo = new Echo({
+    broadcaster: "socket.io",
+    host: "http://127.0.0.1:6001",
+    authEndpoint: "/broadcasting/auth",
+    auth: {
+        headers: {
+            Authorization: "Bearer " + AUTH_API_TOKEN
+        }
     }
-  }
 });
+
 
 /***/ }),
 

@@ -72,17 +72,17 @@ class FormController extends Controller
                 ],403);
             }
         
-            if( \App\Captcha::isRobot($r->input('token'),'new_id',$r->all()) ){
-                return response([
-                    'status'=>'error',
-                    'errors'=>[
+            // if( \App\Captcha::isRobot($r->input('token'),'new_id',$r->all()) ){
+            //     return response([
+            //         'status'=>'error',
+            //         'errors'=>[
                         
-                        [ 'invalid_captcha'=> ['لطفا کاپچه امنیتی را درست انتخاب نمایید.'] ]
+            //             [ 'invalid_captcha'=> ['لطفا کاپچه امنیتی را درست انتخاب نمایید.'] ]
                         
-                    ]
+            //         ]
                     
-                ],403);
-            }
+            //     ],403);
+            // }
         
      
             $forms = Individualform::saveForm($r);

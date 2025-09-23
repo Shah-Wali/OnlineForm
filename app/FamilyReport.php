@@ -12,7 +12,7 @@ use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Style\Color;
 use Illuminate\Contracts\View\View;
 use Maatwebsite\Excel\Concerns\FromView;
-class CurrentReport  implements FromView, ShouldAutoSize,WithStyles{
+class FamilyReport  implements FromView, ShouldAutoSize,WithStyles{
     protected $start_date;
     protected $end_date;
     protected $center_id=false;

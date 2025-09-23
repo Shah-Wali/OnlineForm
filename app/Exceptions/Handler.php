@@ -9,6 +9,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Log; // <-- added for logging
 
 class Handler extends ExceptionHandler
 {
@@ -40,15 +41,29 @@ class Handler extends ExceptionHandler
      */
     public function report(Exception $exception)
     {
-       
         $request = request();
+
         if($this->shouldReport($exception)) {
-            \App\ExceptionLog::create([
-                'status'=>$exception->getCode(),
-                'file'=>$exception->getFile(),
-                'trace'=>json_encode(['request'=>$request->all(),'url'=>$request->fullUrl(),'message'=>$exception->getMessage()])
+            // Try saving to DB but ignore DB errors
+            try {
+                \App\ExceptionLog::create([
+                    'status' => $exception->getCode(),
+                    'file'   => $exception->getFile(),
+                    'trace'  => json_encode([
+                        'request' => $request->all(),
+                        'url'     => $request->fullUrl(),
+                        'message' => $exception->getMessage()
+                    ])
                 ]);
+            } catch (\Exception $e) {
+                // ignore DB errors
+            }
+
+            // Always log to laravel.log
+            Log::error($exception);
         }
+
+        parent::report($exception);
     }
 
     /**
@@ -60,7 +75,6 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
-       
         return parent::render($request, $exception);
     }
 }

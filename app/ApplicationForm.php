@@ -4,7 +4,7 @@ namespace App;
 
 use Illuminate\Database\Eloquent\Model;
 use Imagick;
-class Applicationform extends Model
+class ApplicationForm extends Model
 {
     /*
     * Gets application type by referenece no 

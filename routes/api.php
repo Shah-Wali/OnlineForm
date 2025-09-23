@@ -136,4 +136,5 @@ Route::middleware(['auth:api'])->group(function(){
 Route::get("/downloadTazkiraFiles",'MobileAppController@downloadTazkiraFiles');
 Route::get("/downloadPhoto",'MobileAppController@downloadPhoto');
 
-Route::post('/admin/saveCenter', [AdminController::class, 'saveCenter']);
+
+

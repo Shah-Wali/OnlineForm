@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Individualform;
-use App\Applicationform;
+use App\ApplicationForm;
 use App\CardReadyMessage;
 use \App\Events\ApplicationOpenedEvent;
 use \App\Events\CloseApplicationEvent;
